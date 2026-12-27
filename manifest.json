@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Game Redirect for YouTube",
+  "version": "1.0.0",
+  "description": "Sends you somewhere else when a YouTube video is about a game you want to stop watching.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["detect.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
